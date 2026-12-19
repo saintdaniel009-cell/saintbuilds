@@ -57,7 +57,10 @@ const sortAll=()=>{P.caps.sort((a,b)=>a.start-b.start);P.words.sort((a,b)=>a.t-b
 function cutSpans(spans){for(const [a,b] of [...spans].sort((x,y)=>y[0]-x[0])){ if(b-a<.03) continue; const s=starts(),out=[]; P.main.forEach((c,i)=>{const x=s[i],y=x+len(c); if(y<=a||x>=b){out.push(c);return;} if(x<a) out.push({...c,out:c.in+(a-x)}); if(y>b) out.push({...c,id:x<a?uid():c.id,in:c.in+(b-x)});}); P.main=out.filter(c=>len(c)>.03); ripple(a,b);} sortAll();}
 
 /* ---------- Bringing files in ---------- */
-let AC=null; const ac=()=>AC||(AC=new AudioContext({latencyHint:'interactive'}));
+let AC=null; const ac=()=>{if(!AC){try{if(navigator.audioSession) navigator.audioSession.type='playback';}catch{} AC=new AudioContext({latencyHint:'interactive'});} return AC;};
+// Older iPhones keep obeying the switch unless a media element is playing, so play a silent one on the first tap.
+let hush=null; function unmute(){ac(); if(AC.state!=='running') AC.resume().catch(()=>{}); if(!navigator.audioSession&&/iP(hone|ad|od)/.test(navigator.userAgent)&&!hush){const b=new Uint8Array(44+16000),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+16000,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,16000,true);
+  hush=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));hush.loop=true;} hush?.play().catch(()=>{});}
 const kindOf=f=>/^image\//.test(f.type)?'image':/^audio\//.test(f.type)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name)?'audio':/^video\//.test(f.type)||/\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)?'video':'';
 const ready=(el,ev)=>new Promise((r,j)=>{const t=setTimeout(()=>j(Error('timeout')),15000);el.addEventListener(ev,()=>{clearTimeout(t);r();},{once:true});el.addEventListener('error',()=>{clearTimeout(t);j(Error('This file could not be opened'));},{once:true});});
 async function seekTo(el,t){if(Math.abs(el.currentTime-t)<.001&&el.readyState>=2) return; const p=ready(el,'seeked'); el.currentTime=t; await p;}
@@ -66,7 +69,10 @@ async function readAudio(file,prog){
     const d=await tr.computeDuration(),parts=[]; let sr=0,ch=1,end=0; for await(const w of new MB.AudioBufferSink(tr).buffers()){sr=w.buffer.sampleRate;ch=Math.min(2,w.buffer.numberOfChannels);parts.push(w);end=w.timestamp+w.duration;prog&&prog(end/d);}
     if(!parts.length) return null; const out=new AudioBuffer({length:Math.ceil(end*sr)+1,sampleRate:sr,numberOfChannels:ch});
     for(const w of parts) for(let c=0;c<ch;c++){let x=w.buffer.getChannelData(c),o=Math.round(w.timestamp*sr);if(o<0){x=x.subarray(-o);o=0;}out.getChannelData(c).set(x.subarray(0,out.length-o),o);} return out;
-  }catch(e){try{return await ac().decodeAudioData(await file.arrayBuffer());}catch{return null;}}
+  }catch(e){
+    const big=async data=>new OfflineAudioContext(1,1,SR).decodeAudioData(data);
+    try{const inp=new MB.Input({source:new MB.BlobSource(file),formats:MB.ALL_FORMATS}),tr=await inp.getPrimaryAudioTrack(),cfg=await tr.getDecoderConfig(),src=new MB.EncodedAudioPacketSource(tr.codec),out=new MB.Output({format:new MB.Mp4OutputFormat(),target:new MB.BufferTarget()}); out.addAudioTrack(src); await out.start(); let first=true; for await(const k of new MB.EncodedPacketSink(tr).packets()){if(k.timestamp<0) continue; await src.add(k,first?{decoderConfig:cfg}:undefined); first=false;} await out.finalize(); return await big(out.target.buffer);}catch(x){console.warn('sound copy failed',x);}
+    try{return await big(await file.arrayBuffer());}catch{return null;}}
 }
 async function openMedia(id,meta,file,prog){
   const m=M[id]={id,...meta,file,url:URL.createObjectURL(file),thumbs:[]};
@@ -75,7 +81,7 @@ async function openMedia(id,meta,file,prog){
     if(m.kind==='video'){const el=document.createElement('video');el.muted=true;el.playsInline=true;el.preload='auto';el.src=m.url;if(el.readyState<1) await ready(el,'loadedmetadata'); meta.w=m.w=el.videoWidth;meta.h=m.h=el.videoHeight;meta.dur=m.dur=el.duration; if(!m.w){m.kind=meta.kind='audio';} 
       else {const n=clamp(Math.ceil(m.dur/2.5),3,18); for(let i=0;i<n;i++){try{await seekTo(el,(i+.5)/n*m.dur);m.thumbs.push(thumbOf(el,m.w,m.h));}catch{break;} prog&&prog(i/n*.4);} el.removeAttribute('src');el.load();}}
     m.buf=await readAudio(file,p=>prog&&prog(.4+clamp(p,0,1)*.6)); if(m.kind==='audio'){if(!m.buf) throw Error('No sound found in this file'); meta.dur=m.dur=m.buf.duration;}
-    if(m.buf){m.env=envelope(mono(m.buf),m.buf.sampleRate);}
+    if(m.buf){m.env=envelope(mono(m.buf),m.buf.sampleRate);} else if(m.kind==='video') toast('No sound could be read from '+(meta.name||'this video'),8000);
   } return m;
 }
 function thumbOf(src,w,h){const c=document.createElement('canvas');c.height=96;c.width=Math.max(8,Math.round(96*w/h));c.getContext('2d',{willReadFrequently:true}).drawImage(src,0,0,c.width,c.height);return c;}
@@ -152,8 +158,8 @@ async function sounds(){const s=starts(),L=[]; P.main.forEach((c,i)=>{const m=M[
   const end=dur(); return L.map(x=>x.at+x.out-x.in>end?{...x,out:x.in+end-x.at}:x).filter(x=>x.out>x.in);}
 function talkSpans(){const s=starts(),r=[]; P.main.forEach((c,i)=>{const m=M[c.mid]; if(!m?.env||!c.vol) return; m.talk=m.talk||speech(m.env,.7); for(const [a,b] of m.talk){const x=Math.max(a,c.in),y=Math.min(b,c.out); if(y>x) r.push([s[i]+x-c.in,s[i]+y-c.in]);}}); const o=[]; for(const p of r){const l=o[o.length-1]; if(l&&p[0]-l[1]<.7) l[1]=p[1]; else o.push([...p]);} return o;}
 let stopMix=null,t0=0,T0=0,playToken=0;
-async function play(){ if(playing||!dur()||busy) return; const tk=++playToken; if(T>=dur()-.05) T=0; ac(); await AC.resume(); const L=await sounds(); if(tk!==playToken) return; T0=T; t0=AC.currentTime+.06; stopMix=mix(AC,AC.destination,L,T,t0,{polish:P.polish,talk:talkSpans()}); playing=true; icon(); }
-function stop(){playToken++; if(stopMix){stopMix();stopMix=null;} if(playing){playing=false;icon();} dirty=true;}
+async function play(){ if(playing||!dur()||busy) return; const tk=++playToken; if(T>=dur()-.05) T=0; unmute(); if(AC.state!=='running') await Promise.race([AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,1200))]); const L=await sounds(); if(tk!==playToken) return; T0=T; t0=AC.currentTime+.06; stopMix=mix(AC,AC.destination,L,T,t0,{polish:P.polish,talk:talkSpans()}); playing=true; icon(); }
+function stop(){playToken++; if(stopMix){stopMix();stopMix=null;} hush?.pause(); if(playing){playing=false;icon();} dirty=true;}
 function icon(){$('#play').innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';$('#play').setAttribute('aria-label',playing?'Pause':'Play');}
 function seek(t){const was=playing; if(was) stop(); T=clamp(t,0,dur()); dirty=true; keepSeen(); if(was) play();}
 const fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
