@@ -101,7 +101,7 @@ const FACES = {
 const CAPSTYLES=['Glow','Plain','Shadow','Lite','Word by word'];
 const faceOf=(set,r)=>(FACES[set]||FACES.Punch)[r==='l'?'b':r];
 const fontOf=(set,r,px)=>{const [n,w,i]=faceOf(set,r);return `${i?'italic ':''}${w} ${px}px "${n}", sans-serif`;};
-async function loadFaces(set){ await Promise.allSettled(['b','h','s','c'].map(r=>document.fonts.load(fontOf(set,r==='b'?'l':r,60),'ABCabc'))); sprites.clear(); layouts.clear(); }
+async function loadFaces(set){ await Promise.allSettled(['b','h','s','c'].map(r=>document.fonts.load(fontOf(set,r==='b'?'l':r,60),'ABCabc'))); clearSprites(); layouts.clear(); }
 const sprites=new Map(), layouts=new Map(), probe=document.createElement('canvas').getContext('2d');
 function measure(set,r,size,text){
   probe.font=fontOf(set,r,size); probe.letterSpacing=(r==='l'||r==='h'?-.025*size:0)+'px';
@@ -128,6 +128,9 @@ function layoutCap(c,S,W,H){
     const base=clean?y+t.size*.82:y+t.a; for(const w of t.words) words.push({...w,x:x+w.x,y:base}); y+=clean?t.size*1.12:t.a+t.d+gap; });
   L={words,box:[x0,top,tw,th]}; if(layouts.size>400) layouts.clear(); layouts.set(key,L); return L;
 }
+// Caption pictures are kept for reuse, within a memory limit. Width 0 makes Safari free them at once.
+let spriteArea=0; const SPRITE_ROOM=navigator.maxTouchPoints>1?12e6:40e6;
+function clearSprites(){for(const s of sprites.values()) s.cv.width=0; sprites.clear(); spriteArea=0;}
 function sprite(set,w,S,color,glow){
   const key=[set,w.r,w.size.toFixed(1),w.text,S.style,color,glow].join('|'); let s=sprites.get(key); if(s) return s;
   const m=measure(set,w.r,w.size,w.text),pad=Math.ceil(w.size*.4+10),cv=document.createElement('canvas');
@@ -138,7 +141,7 @@ function sprite(set,w,S,color,glow){
     c.shadowColor=`rgba(${rgb},${hot?.75:.45})`; c.shadowBlur=Math.max(10,30*k); c.fillText(w.text,x,y); c.shadowColor=`rgba(${hot?hex(S.accent,0):rgb},${hot?.8:.55})`; c.shadowBlur=Math.max(4,9*k); c.fillText(w.text,x,y);}
   else if(glow==='dark'){c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=Math.max(8,26*k); c.shadowOffsetY=4*k; c.fillText(w.text,x,y); c.shadowBlur=Math.max(3,6*k); c.fillText(w.text,x,y);}
   else c.fillText(w.text,x,y);
-  s={cv,pad,a:m.a,d:m.d,w:m.w}; if(sprites.size>260) sprites.clear(); sprites.set(key,s); return s;
+  s={cv,pad,a:m.a,d:m.d,w:m.w}; spriteArea+=cv.width*cv.height; if(spriteArea>SPRITE_ROOM||sprites.size>260){clearSprites();spriteArea=cv.width*cv.height;} sprites.set(key,s); return s;
 }
 function hex(h,d){const n=parseInt(h.slice(1),16),a=[n>>16,n>>8&255,n&255]; return d?[a[0],Math.round(a[1]*(1+d*1.3)),Math.round(a[2]*.2)]:a;}
 const ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
