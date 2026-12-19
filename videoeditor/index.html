@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Video Editor, Saint Builds</title>
+<meta name="description" content="Upload a clip and it cuts the pauses, captions your voice, grades the picture and exports an MP4. Your video stays on your device.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@700&family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display:ital@1&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;800;900&family=League+Gothic&family=Playfair+Display:ital,wght@1,600&family=Wix+Madefor+Display:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#171717;--panel:#212121;--up:#2e2e2e;--line:#3b3b3b;--ink:#f2f1ef;--dim:#b0aeaa;--go:#2f66f0;--cap:#ffc21a;--hot:#ff5a4d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 14px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.file{min-height:36px;padding:0 13px;border:0;border-radius:7px;background:var(--up);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:hover,.file:hover{background:#3a3a3a}button:disabled{opacity:.4;cursor:default}
+button.go,.file.go{background:var(--go);color:#fff;font-weight:600}button.go:hover,.file.go:hover{background:#4578f5}
+button[aria-pressed=true]{background:var(--ink);color:#151515}
+:focus-visible{outline:2px solid #8fb0ff;outline-offset:2px}
+input[type=text],input[type=number],textarea{width:100%;background:#161616;border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-height:38px;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=color]{width:44px;height:36px;padding:3px;border:0;border-radius:7px;background:var(--up)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--go);margin:0;flex:none}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel);border-bottom:1px solid #000;flex:none;}
+header #name{width:190px;min-height:36px;background:transparent;border-color:transparent;font-weight:600;flex:0 1 190px}header #name:hover{border-color:var(--line)}
+header .sp{flex:1}.ic{padding:0 10px}
+@media(max-width:560px){header{gap:5px;padding:6px 8px;flex-wrap:wrap}header #name{flex:1 1 90px}#newBtn{display:none}}
+</style>
+<header>
+  <input id="name" type="text" aria-label="Project name" maxlength="80">
+  <button id="newBtn">New</button>
+  <span class="sp"></span>
+  <button id="undo" class="ic" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-4M4 9l4-4M4 9l4 4"/></svg></button>
+  <button id="redo" class="ic" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M20 9H9a5 5 0 0 0 0 10h4M20 9l-4-4M20 9l-4 4"/></svg></button>
+  <select id="aspect" aria-label="Frame shape"><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select>
+  <button id="exportBtn" class="go">Export</button>
+</header>
+
+<style>
+#work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px}
+#stage{display:flex;flex-direction:column;min-height:0;background:#101010}
+#screen{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;margin:12px 12px 4px}
+#view{display:block;background:#000;touch-action:none;cursor:grab}
+#guide{position:absolute;pointer-events:none;border:1px dashed #ffffff88}
+#drop{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#101010e8;font-size:22px;font-weight:600}
+#transport{display:flex;align-items:center;gap:6px;padding:6px 12px 8px;flex-wrap:wrap;justify-content:center}
+#time{font-variant-numeric:tabular-nums;min-width:118px;text-align:center;color:var(--dim)}#time b{color:var(--ink)}
+#play{width:44px;height:40px;border-radius:20px;background:var(--ink);color:#111;padding:0}
+#panel{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;overflow-x:auto;flex:none;border-bottom:1px solid #000;scrollbar-width:none}
+#tabs button{background:none;border-radius:0;padding:0 8px;min-height:44px;color:var(--dim);flex:1 0 auto}#tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+#body{flex:1;overflow-y:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#555 transparent}
+#body section{display:flex;flex-direction:column;gap:12px}#body h2{font-size:17px;margin:10px 0 0;font-weight:600}#body h2:first-child{margin-top:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1 1 0}.file{position:relative}
+.big{min-height:56px;font-size:16px;width:100%}
+.chk{display:flex;align-items:center;gap:11px;min-height:36px;cursor:pointer}.chk select{margin-left:auto}
+.sl{display:grid;grid-template-columns:116px minmax(0,1fr) 38px;gap:8px;align-items:center;min-height:30px}.sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.look{flex-direction:column;padding:0;gap:0;overflow:hidden;font-size:13px}.look canvas{width:100%;display:block;aspect-ratio:1;background:#000}.look span{padding:5px 0}.look[aria-pressed=true]{outline:2px solid var(--ink)}
+.med{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;align-items:center;background:var(--up);border-radius:9px;padding:8px}.med canvas,.med .ph{grid-row:span 2;width:64px;height:64px;object-fit:cover;border-radius:6px;background:#111;display:grid;place-items:center}.med b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.med button{min-height:30px;background:#454545;padding:0 10px;font-size:13px}
+.cue{background:var(--up);border-radius:9px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.cue.on{box-shadow:inset 0 0 0 2px var(--cap)}
+.cue .tm{font-size:13px;min-height:30px;padding:0 7px;background:none;color:var(--dim);font-variant-numeric:tabular-nums}
+.w{min-height:32px;padding:0 8px;background:#454545}.w.h{background:var(--ink);color:#111;font-weight:800}.w.s{background:var(--cap);color:#201600;font:italic 19px/1 "Instrument Serif",serif}.w.c{background:var(--cap);color:#201600;font:17px/1 Anton,sans-serif}
+.cue .more{flex-basis:100%;display:flex;flex-direction:column;gap:9px;padding:6px 0 4px}
+.idea{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;background:var(--up);border-radius:9px;padding:9px}.idea span{display:block;padding:7px 0}.idea button{background:#454545}.idea .row button{min-height:32px;padding:0 10px;font-size:13px}
+#prog{position:relative;height:40px;border-radius:8px;background:#141414;overflow:hidden;display:flex;align-items:center;padding:0 12px;font-weight:600}#prog i{position:absolute;inset:0;width:0;background:var(--go)}#prog span{position:relative}
+#tl{flex:none;height:262px;background:#1b1b1b;border-top:1px solid #000;display:flex;flex-direction:column}
+#tools{display:flex;gap:6px;padding:7px 12px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:none}#tools button{min-height:32px;flex:none}#tools input{width:110px;flex:none;margin-left:auto}
+#tc{flex:1;min-height:0;width:100%;display:block;touch-action:none}
+@media(max-width:860px){#work{grid-template-columns:minmax(0,1fr) 312px}#tabs button{padding:0 5px;font-size:13px}#transport{gap:4px;padding-inline:4px;flex-wrap:nowrap}#transport button:not(#play){padding:0 8px;font-size:13px}#time{min-width:96px;font-size:13px}}
+@media(max-width:640px){body{overflow:auto;height:auto;display:block}#work{display:block}#stage{height:54vh}#panel{min-height:420px}#tl{height:240px}#body{overflow:visible}body{display:flex;flex-direction:column}#work{display:contents}#stage{order:1}#tl{order:2}#panel{order:3}button,.file{min-height:42px}}
+</style>
+<main id="work">
+  <div id="stage">
+    <div id="screen"><canvas id="view" width="540" height="960" aria-label="Video preview"></canvas><div id="guide" hidden></div><div id="drop" hidden>Drop to auto edit</div></div>
+    <div id="transport">
+      <button id="back" class="ic" title="Previous cut" aria-label="Previous cut"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button id="fwd" class="ic" title="Next cut" aria-label="Next cut"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+      <span id="time"></span>
+      <button id="compare">Before</button><button id="safe" aria-pressed="false">Safe area</button>
+    </div>
+  </div>
+  <div id="panel"><div id="tabs" role="tablist"></div><div id="body"></div></div>
+</main>
+<div id="tl">
+  <div id="tools"><button id="tSplit">Split</button><button id="tDel">Delete</button><button id="tDup">Duplicate</button><button id="tGaps">Cut pauses</button><input id="zoom" type="range" min="0" max="100" aria-label="Timeline zoom"></div>
+  <canvas id="tc" aria-label="Timeline"></canvas>
+</div>
+
+<style>
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}dialog h2{margin:0 0 16px;font-size:22px}dialog form,dialog .col{display:flex;flex-direction:column;gap:12px}dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px}dialog video{width:100%;max-height:46vh;background:#000;border-radius:8px}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);background:var(--ink);color:#111;border-radius:9px;padding:10px 16px;font-weight:600;max-width:calc(100vw - 32px);z-index:9}
+</style>
+<dialog id="ex"><h2>Export video</h2><div class="col" id="exBody"></div></dialog>
+<dialog id="ask"><h2 id="askT"></h2><div class="row"><button id="askY" class="go">Start new</button><button id="askN">Keep editing</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="lib/mediabunny.min.js"></script>
+<script src="render.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body></html>
