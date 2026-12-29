@@ -27,6 +27,7 @@ h2{font-size:clamp(38px,5.6vw,84px)}
 .nav div div a:hover,.nav [aria-current]{color:#fff}
 @media(max-width:520px){.nav .wrap{height:68px}.nav .logo svg{height:42px}.nav div div{font-size:14px;gap:12px}}
 
+@media(max-width:375px){.nav .logo svg{height:38px}}
 @media(max-width:430px){.nav div div a[href$="#about"]{display:none}}
 
 /* Hero */
