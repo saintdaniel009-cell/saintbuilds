@@ -3,51 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KontratPay — Saint Daniel</title>
+<title>KontratPay, Saint Daniel</title>
 <meta name="description" content="Case study: designing KontratPay, a Nigerian escrow payments app, from PRD to 46 screens and an admin back office.">
-<meta property="og:title" content="KontratPay: escrow payments — case study by Saint Daniel">
-<meta property="og:description" content="Designing trust into payments between strangers: contracts, milestones, tiered KYC and disputes.">
-<meta property="og:image" content="https://saintbuilds.com/work/kontratpay/img/hero.webp">
+<meta property="og:title" content="KontratPay, Saint Daniel">
+<meta property="og:description" content="Case study: designing KontratPay, a Nigerian escrow payments app, from PRD to 46 screens and an admin back office.">
+<meta property="og:image" content="https://saintbuilds.com/work/og-work.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://saintbuilds.com/work/kontratpay/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://saintbuilds.com/work/kontratpay/img/hero.webp">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.dataset.theme=t})();</script>
-<link rel="stylesheet" href="/work/cs.css">
+<meta name="twitter:image" content="https://saintbuilds.com/work/og-work.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site/site.css">
+<link rel="stylesheet" href="../../assets/site/work.css">
+<script>try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(tz==='Africa/Lagos'||/-NG$/i.test(navigator.language||''))document.documentElement.classList.add('ng')}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-  <div class="bar">
-    <a class="round" href="/work/" aria-label="All work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
-    <button class="round theme" id="theme" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  </div>
-  <header class="head">
-    <span class="tag">KontratPay</span>
-    <h1>Payments between people who don’t trust each other yet</h1>
-    <p class="lede">An escrow app for Nigerian buyers and sellers. Every deal becomes a contract both sides agree to before any money moves.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>Co-founder, product &amp; design</dd></div><div><dt>Timeline</dt><dd>Sep 2025 – 2026</dd></div><div><dt>Platforms</dt><dd>Mobile app, web admin</dd></div><div><dt>Scope</dt><dd>PRD, app, back office</dd></div></dl>
-  </header>
-  <figure class="shot hero"><img src="/work/img/kontratpay.webp" alt="KontratPay landing page and release payment screen" width="752" height="802"></figure>
-  <section class="sec">
+<nav class="nav" aria-label="Main"><div class="wrap"><a href="../../" class="logo" aria-label="saintbuilds, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="21 13 792 216" role="img" aria-label="saintbuilds"><path fill="currentColor" fill-rule="evenodd" d="M85.6 114C77.5 108.5 69 105.2 60.5 105.2C53 105.2 48.9 107.4 48.9 111.3C48.9 115.8 54 118 66 121C87 126.2 98.5 131.5 98.5 146C98.5 162.5 84 172.1 63.5 172.1C48.5 172.1 34.5 167.6 22.7 157.8L34.8 142.9C43 149.9 52.5 153.6 62 153.6C70.5 153.6 74.9 151 74.9 146.8C74.9 142.3 70.5 140.2 56.5 136.8C36 131.8 25.5 126 25.5 112.5C25.5 96 39 86.3 59.5 86.3C74 86.3 86.5 90.6 96.8 98.9zM160.2 170.2H182.8V121C182.8 98.5 169.5 86.3 146 86.3C131.5 86.3 119 91 108.9 99.3L119.9 114.3C127 108.8 135.5 105.6 144 105.6C154.5 105.6 159.8 110 160 118.3H145.5C119 118.3 103.6 127.5 103.6 146.3C103.6 162 115 172.1 133.5 172.1C145 172.1 154.5 168 160.2 161.3zM160.2 134.6V139.5C160.2 147.5 151.5 153.4 140.5 153.4C131.5 153.4 126.8 150.3 126.8 145C126.8 137.5 133.5 134.6 147 134.6zM193.5 90.5h23.2v79.7h-23.2zM193.8 70.5a12.6 12.4 0 1 0 25.2 0a12.6 12.4 0 1 0 -25.2 0zM227 88.5H250V97C255.5 90 263 86.4 273 86.4C293 86.4 305.6 99 305.6 120V170.2H282.3V124C282.3 113.5 276.5 107.6 266.8 107.6C256.5 107.6 250 114 250 125V170.2H227zM323.8 66.5H346V88.5H363.8V107.8H346V142C346 148.3 349.3 151.3 354.8 151.3C357.5 151.3 360 150.9 362.4 150.2L365.5 169.3C361 171.2 355.8 172 350 172C333 172 323.8 162.5 323.8 144.5V107.8H309.6V88.5H323.8z"/><path fill="currentColor" fill-rule="evenodd" d="M374.8 59.5H397.8V95.5C404 89.5 412 86.3 421.5 86.3C443.5 86.3 460.2 104.5 460.2 129.7C460.2 155 443.5 173.2 421.5 173.2C412 173.2 404 169.5 397.8 162.8V170.3H374.8zM397.6 129.2a19.6 21.6 0 1 0 39.2 0a19.6 21.6 0 1 0 -39.2 0zM468 88.7H491V131C491 143.5 496 151 506.3 151C516.5 151 521.6 143.5 521.6 131V88.7H544.4V134C544.4 159 530 173.2 506.2 173.2C482.4 173.2 468 159 468 134zM554.6 90.4h23.2v79.9h-23.2zM554.6 70.7a12.6 12.4 0 1 0 25.2 0a12.6 12.4 0 1 0 -25.2 0zM588.2 59.5h23.3v110.8h-23.3zM705 59.5H682V95.5C675.8 89.5 667.8 86.3 658 86.3C636 86.3 619.3 104.5 619.3 129.7C619.3 155 636 173.2 658 173.2C667.8 173.2 675.8 169.5 682 162.8V170.3H705zM642.8 129.2a19.6 21.6 0 1 0 39.2 0a19.6 21.6 0 1 0 -39.2 0zM773.7 114C765.6 108.5 757.1 105.2 748.6 105.2C741.1 105.2 737 107.4 737 111.3C737 115.8 742.1 118 754.1 121C775.1 126.2 786.6 131.5 786.6 146C786.6 162.5 772.1 172.1 751.6 172.1C736.6 172.1 722.6 167.6 710.8 157.8L722.9 142.9C731.1 149.9 740.6 153.6 750.1 153.6C758.6 153.6 763 151 763 146.8C763 142.3 758.6 140.2 744.6 136.8C724.1 131.8 713.6 126 713.6 112.5C713.6 96 727.1 86.3 747.6 86.3C762.1 86.3 774.6 90.6 784.9 98.9z"/><g fill="none" stroke="currentColor" stroke-width="3"><path d="M361 52.2H722" stroke-dasharray="4 4.5"/><path d="M361 86.4H789" stroke-dasharray="4 4.5"/><path d="M361 173.6H808" stroke-dasharray="4 4.5"/><path d="M376.7 23V60M704.8 15.5V27.4M704.8 34.6V60M376.7 194V226.5M704.8 194V226.5"/><path d="M376.7 173.6V188M704.8 173.6V188" stroke-dasharray="6 3"/><path d="M381 208H700.5"/><path d="M711 31.2C748 32.5 776 52 790.6 80.5" stroke-dasharray="9 6"/><path d="M700.1999999999999 26.4h9.2v9.2h-9.2zM788.8 81.80000000000001h9.2v9.2h-9.2z"/><path d="M698 31H700.1999999999999M800.0 86.4H810.5"/></g><path d="M377.6 208l16-7.2-3.4 7.2 3.4 7.2zM703.9 208l-16-7.2 3.4 7.2-3.4 7.2z" fill="currentColor"/></svg></a><div><a href="../../videos/">videos</a><a href="../../work/" aria-current="page">work</a><a href="../../#about">about</a><a href="../../#contact">contact</a></div></div></nav>
+<main class="case" style="--c:#c3d3f7">
+<header class="wrap hero"><h1>payments between people who don't trust each other yet</h1><p class="lead">An escrow app for Nigerian buyers and sellers. Every deal becomes a contract both sides agree to before any money moves.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Co-founder, product and design</dd></div><div><dt>Timeline</dt><dd>Sep 2025 to 2026</dd></div><div><dt>Platforms</dt><dd>Mobile app, web admin</dd></div><div><dt>Scope</dt><dd>PRD, app, back office</dd></div></dl></header>
+<div class="wrap"><div class="opener"><img src="../../images/mock/kontratpay.webp" alt="A wall of KontratPay app screens: contracts, escrow and release payment" width="2000" height="1125"></div>
+<section class="csec">
     <h2>Online trade in Nigeria runs on trust, and trust is expensive</h2>
     <p>Buying a phone from an Instagram vendor or a laptop from a Computer Village dealer usually means one side takes all the risk. The buyer pays first and hopes the item arrives as described. Or the seller ships first and hopes to get paid.</p>
     <p>Both sides lose: buyers get scammed or sent the wrong item, and honest sellers lose sales to people who won’t risk paying a stranger.</p>
     <p><strong>The goal:</strong> hold the buyer’s money safely until both sides agree the deal is done, with a fair way out when it isn’t.</p>
   </section>
-  <section class="sec">
+  <section class="csec">
     <h2>From PRD to the last edge case</h2>
     <p>As co-founder I owned product. I wrote the PRD, designed the mobile app and the admin back office end to end, and built the pitch deck.</p>
     <div class="nums"><div><b>46</b><span>app screens</span></div><div><b>12+</b><span>admin pages</span></div><div><b>4</b><span>KYC tiers</span></div><div><b>16</b><span>crowdfunding screens</span></div></div>
   </section>
-  <section class="sec">
+  <section class="csec">
     <h2>Agree on the deal before any money moves</h2>
     <p>The seller creates a contract: what’s being sold, how much, and how long delivery should take. The buyer gets a payment link, and their money sits in escrow until the deal completes.</p>
     <ul>
@@ -57,15 +49,15 @@ document.documentElement.dataset.theme=t})();</script>
       <li><strong>No surprise fees.</strong> The platform fee and total appear before the contract is sent.</li>
     </ul>
   </section>
-  <figure class="shot row wide"><img class="ss" src="img/cc-1.webp" alt="Create contract, top half: recipient, type and amount" width="304" height="800" loading="lazy"><img class="ss" src="img/cc-2.webp" alt="Create contract, bottom half: description, evidence and fee" width="304" height="800" loading="lazy"></figure>
-  <section class="sec">
+  <figure class="shot row"><img class="ss" src="img/cc-1.webp" alt="Create contract, top half: recipient, type and amount" width="304" height="800" loading="lazy"><img class="ss" src="img/cc-2.webp" alt="Create contract, bottom half: description, evidence and fee" width="304" height="800" loading="lazy"></figure>
+  <section class="csec">
     <h2>Add friction exactly where scams happen</h2>
     <p>The most common escrow scam is simple: a seller pressures the buyer into releasing payment before the item arrives. A plain “Release payment” button would make that easy.</p>
     <p>If a buyer tries to release soon after paying, the app pauses them. It shows how long ago they paid, lists common warning signs, and offers <strong>Open dispute</strong> as an equal choice. Honest buyers lose a few seconds; pressured buyers get a reason to stop.</p>
     <p>Confirmation is split between the two sides. The buyer confirms they’re satisfied, with no PIN to remember. The seller then claims the money with a one-time <strong>release PIN</strong>.</p>
   </section>
-  <figure class="shot row wide"><img class="ss" src="img/in-escrow.webp" alt="Contract in escrow with timeline and actions" width="360" height="1400" loading="lazy"><img class="ss" src="img/quick-release.webp" alt="Quick release warning" width="430" height="1173" loading="lazy"></figure>
-  <section class="sec">
+  <figure class="shot row"><img class="ss" src="img/in-escrow.webp" alt="Contract in escrow with timeline and actions" width="360" height="1400" loading="lazy"><img class="ss" src="img/quick-release.webp" alt="Quick release warning" width="430" height="1173" loading="lazy"></figure>
+  <section class="csec">
     <h2>Milestones for bigger deals</h2>
     <p>Large orders and service jobs don’t finish in one go, so the seller can split a contract into milestones: dispatch, in-transit check, delivery and inspection. Funds release one milestone at a time.</p>
     <ul>
@@ -74,8 +66,8 @@ document.documentElement.dataset.theme=t})();</script>
       <li><strong>Release only what’s due.</strong> Confirming milestone 2 releases milestone 2 only, and the screen shows what stays in escrow.</li>
     </ul>
   </section>
-  <figure class="shot wide"><img src="img/milestones-f.webp" alt="Milestone flow: set up, review, track, confirm and claim" width="2042" height="1661" loading="lazy"></figure>
-  <section class="sec">
+  <figure class="shot"><img src="img/milestones-f.webp" alt="Milestone flow: set up, review, track, confirm and claim" width="2042" height="1661" loading="lazy"></figure>
+  <section class="csec">
     <h2>Start small, then earn bigger limits</h2>
     <p>Full ID checks at sign-up would put off first-time users, and skipping them isn’t an option for a regulated money product. So verification is tiered: start with the basics, and unlock higher limits as you verify more.</p>
     <ul>
@@ -84,42 +76,34 @@ document.documentElement.dataset.theme=t})();</script>
       <li>Failed states say why a document was rejected and what to upload next.</li>
     </ul>
   </section>
-  <figure class="shot wide"><img src="img/kyc-f.webp" alt="KYC tier upgrades and verification states" width="1815" height="529" loading="lazy"></figure>
-  <section class="sec">
+  <figure class="shot"><img src="img/kyc-f.webp" alt="KYC tier upgrades and verification states" width="1815" height="529" loading="lazy"></figure>
+  <section class="csec">
     <h2>When deals go wrong, people decide</h2>
     <p>Disputes aren’t settled automatically. Either side can open one with evidence, the other side responds, and a KontratPay admin decides.</p>
     <p>I designed the back office for that admin: evidence from both parties, and a resolution panel that supports full release, full refund or a <strong>partial split</strong>. Every decision needs a written reason. An SLA timer and an “Over SLA” queue stop disputes from going quiet.</p>
     <p>The back office also covers the KYC review queue, an identity check against the user’s BVN record, and audit logs of every admin action.</p>
   </section>
-  <figure class="shot wide"><img class="ss" src="img/admin-dispute.webp" alt="Admin dispute detail with resolution actions" width="1125" height="1600" loading="lazy"></figure>
-  <section class="sec">
+  <figure class="shot"><img class="ss" src="img/admin-dispute.webp" alt="Admin dispute detail with resolution actions" width="1125" height="1600" loading="lazy"></figure>
+  <section class="csec">
     <h2>Crowdfunding, kept small on purpose</h2>
     <p>The escrow model works for group money too: people contribute to a goal, and funds release only when the organiser proves what they promised. I scoped v1 down to <strong>one release, no milestones</strong>, and kept an <strong>Updates</strong> tab so contributors have a reason to come back. 16 screens across create, share, contribute and release.</p>
   </section>
-  <section class="sec">
+  <section class="csec">
     <h2>Designed end to end</h2>
     <p>The app, back office and crowdfunding flows are fully designed. I also made the brand, landing page, pitch deck and launch video.</p>
-    <div class="pills"><a class="go" href="/videos/">Watch the video work</a></div>
+    <div class="acts"><a href="../../videos/">Watch the video work</a></div>
   </section>
-  <div class="next">
-    <section class="tile say">
-      <span class="tag">Contact</span>
-      <div class="art"></div>
-      <h2><a href="mailto:letsbuild@saintbuilds.com?subject=Saw%20your%20KontratPay%20case%20study">letsbuild@saintbuilds.com</a></h2>
-      <div class="pills">
-        <a href="mailto:letsbuild@saintbuilds.com?subject=Saw%20your%20KontratPay%20case%20study"><i class="dot"></i>Available for work</a>
-        <a href="https://www.linkedin.com/in/saint-daniel-405011394/" target="_blank" rel="noopener">LinkedIn</a>
-        <a id="usPhone" hidden></a>
-      </div>
-    </section>
-    <a class="tile" href="/work/patterns/">
-      <span class="tag">Next · Pattern Drafter</span>
-      <div class="art"><img src="/work/img/patterns.webp" alt="" width="752" height="802" loading="lazy"></div>
-    </a>
-  </div>
-  <footer>© 2026 Saint Daniel</footer>
+<section class="nextp"><h2>next: Pattern Drafter</h2><a class="card" style="--c:#f3c8b2;--t:#3a1203" href="../patterns/">
+    <span class="top"><h3>Pattern Drafter</h3><span>Web tool<svg viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="4"><path d="M0 17h38M23 2l15 15-15 15"/></svg></span></span><span class="pic" style="display:block"><img src="../../images/mock/pattern-drafter.webp" alt="Pattern Drafter on a desktop screen and a phone" width="2000" height="1125" loading="lazy"></span><span class="dim"></span></a></section>
 </div>
-<script src="/work/cs.js"></script>
+<section class="wrap sec contact" id="contact">
+  <h2>have a product to design?</h2>
+  <a class="mail" href="mailto:letsbuild@saintbuilds.com">letsbuild@saintbuilds.com</a>
+  <p>Tell me what you're building and where it's stuck. I reply within one business day.</p>
+  <footer class="foot"><div><span>© 2026 Saint Daniel</span><a id="usPhone" class="ng-hide" hidden></a><a class="ng-only" href="https://wa.me/2349098396025?text=Hi%20Saint%2C%20I%20found%20you%20on%20saintbuilds.com" target="_blank" rel="noopener">WhatsApp</a></div><div><a href="https://www.linkedin.com/in/saint-daniel-405011394/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/saintbuilds" target="_blank" rel="noopener">X</a><a href="../../graphics/">Graphics</a><a href="../../patterns/">Pattern Drafter</a></div></footer>
+</section>
+</main>
+<script src="../../assets/site/site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c88fe0fcee394e7b98590512f8b620fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

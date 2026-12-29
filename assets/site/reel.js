@@ -68,7 +68,7 @@ document.querySelectorAll('.reel').forEach(function(root){
     gbs.forEach((b,k)=>{b.classList.toggle('on',groups[k]===v.group);b.setAttribute('aria-pressed',groups[k]===v.group)});
     strip.setAttribute('aria-valuemax',Math.round(v.dur));stopVid();
   }
-  function label(){const v=V[sel];time.textContent=mode==='scrub'&&local>=1?tc(local)+' / '+tc(v.dur+.5):tc(v.dur);
+  function label(){const v=V[sel];time.textContent=mode==='scrub'&&local>=1?tc(local)+' / '+tc(v.dur+.5):tc(v.dur+.5);
     go.textContent=mode==='scrub'&&local>=1?'Play from '+tc(local):'Play';
     strip.setAttribute('aria-valuenow',Math.round(local));strip.setAttribute('aria-valuetext',v.title+', '+tc(local))}
 

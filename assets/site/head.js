@@ -30,26 +30,7 @@ function buildGLB(gltf){
   const hemi=new THREE.HemisphereLight(0xffffff,0x3a2a44,1.15);const key=new THREE.DirectionalLight(0xffffff,0.6);key.position.set(0.6,0.8,2);
   const rim=new THREE.DirectionalLight(0xb40ea8,0.6);rim.position.set(-1.5,0.6,-1.2);const rim2=new THREE.DirectionalLight(0x7b2cff,0.45);rim2.position.set(1.6,0.2,-1);
   scene.add(hemi,key,rim,rim2);lights={key,rim,rim2};scale=0.75;vs=0.02;start();}
-/* --- fallback: 2.5D depth-map portrait --- */
-function build25D(){
-  const loader=new THREE.TextureLoader();
-  uniforms={uMap:{value:null},uDepth:{value:null},uAmp:{value:0.3},uLight:{value:new THREE.Vector2(0.2,0.3)},uGlow:{value:0.25},uTexel:{value:new THREE.Vector2(1/432,1/540)},uFade:{value:0.14}};
-  const mat=new THREE.ShaderMaterial({uniforms,transparent:true,
-   vertexShader:`uniform sampler2D uDepth;uniform float uAmp;varying vec2 vUv;
-    void main(){vUv=uv;float d=texture2D(uDepth,uv).r;vec3 p=position;p.z+=d*uAmp;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`,
-   fragmentShader:`uniform sampler2D uMap;uniform sampler2D uDepth;uniform vec2 uLight;uniform float uGlow;uniform vec2 uTexel;uniform float uFade;varying vec2 vUv;
-    void main(){vec4 c=texture2D(uMap,vUv);if(c.a<0.03)discard;
-     float dl=texture2D(uDepth,vUv-vec2(uTexel.x*2.0,0.0)).r,dr=texture2D(uDepth,vUv+vec2(uTexel.x*2.0,0.0)).r;
-     float dd=texture2D(uDepth,vUv-vec2(0.0,uTexel.y*2.0)).r,du=texture2D(uDepth,vUv+vec2(0.0,uTexel.y*2.0)).r;
-     vec3 n=normalize(vec3((dl-dr)*6.0,(dd-du)*6.0,1.0));vec3 L=normalize(vec3(uLight,0.9));
-     float diff=max(dot(n,L),0.0);vec3 col=c.rgb*(0.82+0.32*diff);
-     float rim=pow(1.0-n.z,1.6);col+=vec3(0.71,0.05,0.66)*rim*uGlow;
-     float a=c.a*smoothstep(0.0,uFade,vUv.y);gl_FragColor=vec4(col,a);}`});
-  head.add(new THREE.Mesh(new THREE.PlaneGeometry(1,1.25,180,225),mat));
-  let n=0;const ready=()=>{if(++n===2)start();};
-  uniforms.uMap.value=loader.load(BASE+'assets/head/face.webp',t=>{t.minFilter=THREE.LinearFilter;ready();},undefined,()=>{});
-  uniforms.uDepth.value=loader.load(BASE+'assets/head/depth.png',ready,undefined,()=>{});}
-if(THREE.GLTFLoader){new THREE.GLTFLoader().load(MODEL,buildGLB,undefined,build25D);}else build25D();
+new THREE.GLTFLoader().load(MODEL,buildGLB);
 const is3D=()=>!uniforms;
 
 function resize(){const r=renderer.domElement.parentElement.getBoundingClientRect();const w=r.width*1.24,h=r.height*1.10;
