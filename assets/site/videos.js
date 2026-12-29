@@ -1,10 +1,11 @@
 /* Every video on the site. To add one: put the film in /videos, a 7s muted loop at
    /videos/reel/<id>.mp4 and a 16-frame strip at /videos/reel/<id>.webp, then add a line here.
-   still = which of the 16 strip frames to show at rest. glow = the light behind the reel. */
+   still = which of the 16 strip frames to show at rest. glow = the light behind the reel. lead = the film the reel opens on. */
 window.VIDEOS=[
  {id:'mens-day',  title:"Happy Men's Day",    kind:'Clay-style film for Rigo',        group:'AI films', src:'videos/mens-day.mp4',        w:1920,h:1080,dur:62.7, still:4, glow:'#a8652a'},
  {id:'mended',    title:'Mended',             kind:'Hand-drawn short film',           group:'AI films', src:'videos/mended.mp4',          w:1920,h:1080,dur:98.4, still:2, glow:'#1d6a78'},
- {id:'relic',     title:'The Relic Crossing', kind:'Short film',                      group:'AI films', src:'videos/relic-crossing.mp4',  w:1920,h:1080,dur:98.0, still:4, glow:'#8f6a26'},
+ {id:'samson',    title:'Samson',             kind:'Anime fight film',                group:'AI films', src:'videos/samson.mp4',          w:1920,h:1080,dur:51.4, still:3, glow:'#9a6a2c', lead:true},
+ {id:'relic',     title:'The Relic Crossing', kind:'Short film',                      group:'AI films', src:'videos/relic-crossing.mp4',  w:1920,h:1080,dur:98.0, still:4, glow:'#5f6b34'},
  {id:'doomsday',  title:'Doomsday in Lagos',  kind:'Fan film, silent here',           group:'AI films', src:'videos/doomsday.mp4',        w:1920,h:1080,dur:32.4, still:10, glow:'#56606e'},
  {id:'pharmacy',  title:'Pharmacy owner',     kind:'Cinematic spot for Rigo',         group:'AI films', src:'reel/ai/ai-film.mp4',        w:1920,h:1080,dur:22.5, still:8, glow:'#3f6672'},
  {id:'chat',      title:'The chat',           kind:'Financing ad for Rigo',           group:'AI films', src:'reel/ai/rigo-chat.mp4',      w:1080,h:1920,dur:27.2, still:0, glow:'#7a6a55'},

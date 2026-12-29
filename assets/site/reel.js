@@ -146,7 +146,7 @@ document.querySelectorAll('.reel').forEach(function(root){
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen){art();settle()}else stopVid()},{threshold:.25}).observe(flow);
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){art();o.disconnect()}},{rootMargin:'800px'}).observe(root);
   document.addEventListener('visibilitychange',()=>document.hidden?stopVid():settle());
-  const first=Math.max(0,V.findIndex(v=>v.id==='relic'));cur=want=first;pick(first);
+  const first=Math.max(0,V.findIndex(v=>v.lead));cur=want=first;pick(first);
   let init=false;new ResizeObserver(()=>{if(root.clientWidth!==vw||!init||flow.clientHeight-24!==H){layout();if(!init){init=true;jumping=1;put(start[first]);label();requestAnimationFrame(()=>requestAnimationFrame(()=>jumping=0))}}}).observe(root);
 });
 
@@ -161,9 +161,9 @@ function cell(v){const b=document.createElement('button'),ar=Math.max(v.w/v.h,.5
   const p=b.firstChild;let x;const play=()=>{if(reduce)return;if(!x){x=document.createElement('video');x.muted=x.loop=x.playsInline=true;x.src=loopOf(v);x.addEventListener('playing',()=>x.classList.add('on'));p.append(x)}x.play().catch(()=>{})},stop=()=>{if(x){x.pause();x.classList.remove('on')}};
   b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&play());b.addEventListener('pointerleave',stop);b.addEventListener('focus',()=>b.matches(':focus-visible')&&play());b.addEventListener('blur',stop);return b}
 /* Rows of mixed shapes, all the same height: wide films first, then upright ones. */
-const lead=V.findIndex(v=>v.id==='relic'),small=matchMedia('(max-width:700px)');
+const lead=V.findIndex(v=>v.lead),small=matchMedia('(max-width:700px)');
 const sets=[...grid].map(el=>({el,cells:V.map((v,i)=>[v,(i-lead+N)%N]).filter(a=>a[0].group===el.dataset.set).sort((a,b)=>(a[0].w<a[0].h)-(b[0].w<b[0].h)||a[1]-b[1]).map(a=>cell(a[0]))}));
-function rows(){sets.forEach(({el,cells})=>{el.textContent='';const min=small.matches?1:3,cap=small.matches?1.1:1.55;let r=null,sum=9;
+function rows(){sets.forEach(({el,cells})=>{el.textContent='';const min=small.matches?1:3,cap=small.matches?1.1:1.9;let r=null,sum=9;
   cells.forEach(c=>{const a=+c.dataset.ar;if(sum>=min||(r&&small.matches&&a>1)){r=document.createElement('div');el.append(r);sum=0}r.append(c);sum+=a;r.style.maxWidth=sum<cap?sum/cap*100+'%':''})})}
 if(sets.length){rows();small.addEventListener('change',rows)}
 const id=location.hash.slice(1);if(sets.length&&V.some(v=>v.id===id))requestAnimationFrame(()=>openVideo(id));

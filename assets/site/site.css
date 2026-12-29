@@ -21,11 +21,11 @@ h2{font-size:clamp(38px,5.6vw,84px)}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto;z-index:40;background:linear-gradient(#000 55%,transparent)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
-.nav b{font-weight:500;font-size:20px}
+.nav .logo svg{display:block;height:30px;width:auto;margin-top:-6px}
 .nav div div{display:flex;gap:clamp(16px,3.2vw,48px);font-size:16px;color:var(--soft)}
 .nav div div a{padding:10px 0;transition:color .2s}
 .nav div div a:hover,.nav [aria-current]{color:#fff}
-@media(max-width:520px){.nav .wrap{height:68px}.nav b{font-size:17px}.nav div div{font-size:15px;gap:14px}}
+@media(max-width:520px){.nav .wrap{height:68px}.nav .logo svg{height:20px;margin-top:-4px}.nav div div{font-size:14px;gap:12px}}
 
 /* Hero */
 .hero{padding-top:clamp(120px,15vw,190px);padding-bottom:clamp(28px,4vw,56px)}
