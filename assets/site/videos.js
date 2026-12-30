@@ -5,6 +5,7 @@ window.VIDEOS=[
  {id:'mens-day',  title:"Happy Men's Day",    kind:'Clay-style film for Rigo',        group:'AI films', src:'videos/mens-day.mp4',        w:1920,h:1080,dur:62.7, still:4, glow:'#a8652a'},
  {id:'mended',    title:'Mended',             kind:'Hand-drawn short film',           group:'AI films', src:'videos/mended.mp4',          w:1920,h:1080,dur:98.4, still:2, glow:'#1d6a78'},
  {id:'samson',    title:'Samson',             kind:'Anime fight film',                group:'AI films', src:'videos/samson.mp4',          w:1920,h:1080,dur:51.4, still:3, glow:'#9a6a2c', lead:true},
+ {id:'temple',    title:'The Temple',         kind:'Anime Bible film',                group:'AI films', src:'videos/the-temple.mp4',      w:1920,h:1080,dur:35.0, still:7, glow:'#3b6ea8'},
  {id:'relic',     title:'The Relic Crossing', kind:'Short film',                      group:'AI films', src:'videos/relic-crossing.mp4',  w:1920,h:1080,dur:98.0, still:4, glow:'#5f6b34'},
  {id:'doomsday',  title:'Doomsday in Lagos',  kind:'Fan film',                        group:'AI films', src:'videos/doomsday.mp4',        w:1920,h:1080,dur:32.4, still:10, glow:'#56606e'},
  {id:'mech',      title:'Mech suit',          kind:'Suit-up sequence',                group:'AI films', src:'videos/mech-suit.mp4',       w:1080,h:1920,dur:9.9,  still:7, glow:'#8a4a5c'},
